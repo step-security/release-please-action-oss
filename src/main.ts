@@ -15,8 +15,15 @@
 
 import fs from 'fs';
 import * as core from '@actions/core';
+import {
+  type CreatedRelease,
+  GitHub,
+  Manifest,
+  type PullRequest,
+  type ReleaserConfig,
+  VERSION,
+} from '@release-please-oss/release-please';
 import axios, { isAxiosError } from 'axios';
-import { type CreatedRelease, GitHub, Manifest, type PullRequest, type ReleaserConfig, VERSION } from 'release-please';
 
 async function validateSubscription() {
   const eventPath = process.env.GITHUB_EVENT_PATH;
