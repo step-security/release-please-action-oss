@@ -9,16 +9,6 @@ Automate releases with Conventional Commit Messages.
 This project is a fork of [googleapis/release-please-action](https://github.com/googleapis/release-please-action),
 originally created by Google and licensed under Apache 2.0.
 
-## Versioning
-
-This action publishes only immutable, full-version releases. There are no rolling major or minor tags
-(such as `v7` or `v7.0`), because a tag that moves can silently change the code your workflows run.
-
-Pin a full version, or better, a commit SHA with the version in a comment, and let
-[Renovate](https://docs.renovatebot.com/modules/manager/github-actions/) or
-[Dependabot](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/keeping-your-actions-up-to-date-with-dependabot)
-propose updates.
-
 ## Basic Configuration
 
 <!-- x-release-please-start-version -->
