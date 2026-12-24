@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "release-please-oss/release-please-action",
-    "synced_tag": "v6.0.4",
-    "synced_commit": "599c30aae1e6568bb6a4303384e77b8c4f4d7376",
+    "synced_tag": "v7.0.0",
+    "synced_commit": "dc7c6ab50c1106e27d35c219397dd25711c1025b",
     "archived": false
   },
   "build": {
