@@ -1,5 +1,30 @@
-import { defineConfig } from 'rolldown';
+import { readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'rolldown';
 import { replacePlugin } from 'rolldown/plugins';
+
+// The bundle reads these templates from dist/ at runtime (see replacePlugin below).
+// The `1` suffix keeps the two packages' identically named files apart.
+function copyTemplatesPlugin(): Plugin {
+  const sources = [
+    { pkg: 'conventional-changelog-writer', suffix: '' },
+    { pkg: 'conventional-changelog-conventionalcommits', suffix: '1' },
+  ];
+
+  return {
+    name: 'copy-templates',
+    generateBundle() {
+      for (const { pkg, suffix } of sources) {
+        for (const name of ['commit', 'footer', 'header', 'template']) {
+          this.emitFile({
+            type: 'asset',
+            fileName: `${name}${suffix}.hbs`,
+            source: readFileSync(`node_modules/${pkg}/templates/${name}.hbs`, 'utf8'),
+          });
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig({
   input: 'src/index.ts',
@@ -48,6 +73,7 @@ export const __filename = /* @__PURE__ */ getFilename();
         delimiters: ['', ''],
       },
     ),
+    copyTemplatesPlugin(),
   ],
   tsconfig: './tsconfig.app.json',
 });
